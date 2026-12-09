@@ -239,3 +239,46 @@ result = calculate_time()
 print("Total:", result)
 
 
+# 1. Understand the requirement
+# Suppose we have this function:
+# def create_user(name, age):    return f"User {name} created"
+
+# Whenever someone calls this function, we want to automatically display:
+# Function called: create_user
+# Arguments: ('Harsh', 26)
+# Keyword arguments: {}
+# Return value: User Harsh created
+
+
+# Instead of writing these print statements inside every function, we'll create a reusable decorator.
+
+def logging_decorator(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        print(func.__name__)
+        print("Argumenst : ",args)
+        print("Keywords : ", kwargs)
+        return func(*args, **kwargs)
+    return wrapper
+
+@logging_decorator
+def loggin(name):
+    print(f"user {name} is created")
+
+loggin("Harsh")
+
+
+@logging_decorator
+def calculate_bill(price, quantity, discount=0):
+    total = price * quantity
+    discount_amount = total * discount / 100
+    return total - discount_amount
+
+
+result = calculate_bill(500, 3, discount=10)
+print("Final:", result)
+
+#function name
+# agruments
+# keywords arguments
+# return value 
