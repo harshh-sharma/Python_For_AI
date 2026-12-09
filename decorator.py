@@ -282,3 +282,57 @@ print("Final:", result)
 # agruments
 # keywords arguments
 # return value 
+
+
+
+
+
+
+
+
+def repeat(times):
+
+    def decorator(func):
+
+        def wrapper():
+            for i in range(times):
+                func()
+
+        return wrapper
+
+    return decorator
+
+
+@repeat(3)
+def say_hello():
+    print("Hello")
+
+
+say_hello()
+
+# Hello Hello  Hello
+
+
+# Q2. Build it yourself
+
+# Create a decorator called multiply_result(factor) that:
+# - Accepts a factor as a parameter.
+# - Decorates a function.
+# - Calls the original function.
+# - Multiplies its returned result by the factor.
+# - Returns the final result.
+
+def multiply_result(factor):
+    def fresh_decorator(func):
+        def wrapper(*args , **kwargs):
+            result = func(*args, **kwargs)
+            return factor * result
+        return wrapper
+    return fresh_decorator
+
+
+@multiply_result(5)
+def add(a, b):
+    return a + b
+
+print(add(10, 20))
