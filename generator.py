@@ -209,7 +209,7 @@ print(next(result)) # B 20
 
 print("3") # 3
 
-print(next(result)) # C
+# print(next(result)) # C
 
 
 
@@ -232,3 +232,139 @@ try:
     print(next(result)) # raises  StopIteration
 except StopIteration:
     print("Generator is closed")  # Generator is closed
+
+
+
+#  Predict the output
+
+def calculate():
+    x = yield 10
+    print("x =", x)
+
+    y = yield 20
+    print("y =", y)
+
+    yield x + y
+
+
+result = calculate()
+
+print(next(result)) # 10
+print(result.send(5)) # 5 20
+print(result.send(15)) # 15 20
+
+
+
+
+
+# 1. Understand the requirement
+# Suppose we send these values:
+# - 10
+# - 20
+# - 30
+# - 40
+# The generator should maintain the total:
+
+def running_total():
+    total = 0
+    while True:
+     number = yield total
+     total += number
+
+
+result = running_total()
+next(result)  # Start the generator
+print(result.send(10))
+print(result.send(20))
+print(result.send(30))
+print(result.send(40))
+
+
+# Your practice
+# Modify the generator to calculate a running product instead of a running total.
+
+def running_product():
+    product = 1
+    while True:
+        value = yield product
+        product *= value
+
+result = running_product()
+next(result)
+print(result.send(1))
+print(result.send(2))
+print(result.send(3))
+print(result.send(4))
+print(result.send(5))
+
+
+
+# Predict the output 
+def numbers():
+    try:
+        yield 10
+        yield 20
+    except ValueError:
+        print("Error caught")
+
+    yield 30
+    yield 40
+
+
+result = numbers()
+ 
+print(next(result)) # 10
+print(result.throw(ValueError)) # Error caught 30
+print(next(result)) # 40
+
+
+
+# Predict the output
+numbers = [10, 20, 30]
+
+iterator = iter(numbers)
+
+print(next(iterator)) # 10
+print(next(iterator)) # 20
+print(next(iterator)) # 30
+
+# Predict the output
+
+numbers = [10, 20, 30]
+
+iterator = iter(numbers)
+
+print(next(iterator)) # 10
+print(next(iterator)) # 20
+print(next(iterator)) # 30
+print(next(iterator)) # StopIteration
+
+
+
+numbers = [10, 20, 30]
+
+iterator = iter(numbers)
+
+print(next(iterator)) # 10
+print(next(iterator)) # 20
+
+new_iterator = iter(numbers)  
+
+print(next(new_iterator)) # 30
+print(next(iterator)) # Exception comes StopIteration
+
+# Beacuse iterator remember there position so beacuse that still 30 comes not re-create again
+
+
+
+
+def my_generator():
+    yield 10
+    yield 20
+    yield 30
+
+gen = my_generator()
+
+print(iter(gen) is gen) # True
+print(next(gen))  # 10
+print(next(gen)) # 20
