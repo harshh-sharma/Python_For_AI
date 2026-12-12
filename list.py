@@ -132,3 +132,128 @@ print(new_list[::-1])
 
 # Question 1
 # Predict the output.
+numbers = [10, 20, 30]
+
+a, b, c = numbers
+
+print(a + c) # 40
+
+# Ques - 2
+numbers = [1, 2, 3, 4, 5]
+
+a, *b, c = numbers
+
+print(a) # 1
+print(b) # [2,3,4]
+print(c) # 5
+
+# Ques - 3
+numbers = [10, 20, 30, 40, 50, 60]
+
+first, *middle, last = numbers
+
+print(len(middle)) # 4
+print(sum(middle)) # 140
+
+
+
+# Question 4 — Coding
+
+# Write a program that:
+# 1. Creates a list containing five numbers.
+# 2. Extracts the first element into first.
+# 3. Extracts the last element into last.
+# 4. Stores all remaining elements in middle.
+# 5. Prints all three variables.
+
+numbers = [10, 20, 30, 40, 50]
+first, *middle, last = numbers
+
+print(first)
+print(middle)
+print(last)
+
+
+
+
+a = [1, 2, 3]
+b = a.copy()
+
+b[1] = 100
+
+print(a) # [1, 2, 3]
+print(b) # [1, 100, 3]
+print(a is b) # False
+
+a = [[1, 2], [3, 4]]
+b = a.copy()
+
+b[1].append(5) 
+
+print(a) #[[1,2], [3,4, 5]]
+print(b)  #[[1,2], [3,4, 5]]
+
+
+import copy
+
+a = [[1, 2], [3, 4]]
+b = copy.deepcopy(a) 
+
+b[0].append(100) 
+
+print(a) # [[1,2], [3, 4]]
+print(b)  # [[1,2,100], [3, 4]]
+
+
+# Practice questions
+# Question 1: Which operation is generally faster for a Python list containing many elements?
+# - A. numbers[500]
+# - B. 500 in numbers
+
+# a
+
+
+# Question 2: Why is numbers.pop(0) O(n), while numbers.pop() is O(1)?
+# numbers.pop(0) have to shifting while numbers.pop() just remove from end
+
+# Question 3: Suppose you need to add 10,000 elements to the end of an empty list. Which is generally better?
+
+# # A
+# for i in range(10000):
+#     numbers.append(i)
+
+
+# # B
+# for i in range(10000):
+#     numbers.insert(0, i)
+
+# B beacuse they know index along with value to put
+
+
+# Question 1 — Shared references
+
+a = [1, 2, 3]
+b = a
+
+b.append(4)
+
+print(a) # [1,2,3,4]
+
+# Question 2 — Repeated nested lists
+matrix = [[0] * 3] * 3
+
+matrix[0][0] = 100
+
+print(matrix)  [[100, 0, 0], [0, 0, 0], [0,0,0]]
+
+
+# Question 3 — Modifying during iteration
+
+
+numbers = [1, 2, 3, 4, 5]
+
+for number in numbers:
+    if number % 2 == 0:
+        numbers.remove(number) 
+
+print(numbers) # [1, 3, 5]
