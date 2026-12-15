@@ -406,3 +406,87 @@ print(a) # {'x':10, 'y':200 , 'z' :300}
 
 # Q4. Conceptual: What's the difference between a | b and a |= b?
 # a | b returns new dictinary annd a |= b change original dictionary you present in left side 
+
+
+
+
+data = {"a": 10, "b": 20, "a": 30}
+
+print(data) # {"a": 30, "b": 20 }
+print(len(data)) # 2
+
+
+data = {"name": "Rahul", "age": 25}
+
+print("Rahul" in data) # False
+print("Rahul" in data.values()) # True
+print(data.get("salary", 50000)) # 50000
+print(data) # {"name":"Rahul", "age": 25, "salary": 50000}
+
+
+data = {"a": 10, "b": 20, "c": 30}
+
+x = data.pop("b") 
+y = data.popitem() 
+
+print(x)  # 20
+print(y) # None
+print(data) #  {"a": 10}
+
+
+
+data = {"a": 10, "b": 20}
+
+keys = data.keys() # ['a', 'b', 'c']
+data["c"] = 30 
+
+print(list(keys)) # ['a','b','c']
+
+
+
+a = {"x": 10, "y": 20}
+b = {"y": 100, "z": 30}
+
+c = a | b
+
+print(a) # {"x": 10, "y": 20}
+print(c) # {'x':10,'y':100, 'z':30 }
+
+
+def frequency(numbers):
+    freq = {}
+    for i in set(numbers):
+        freq[i] =  numbers.count(i)
+    return freq
+
+
+
+numbers = [1, 2, 1, 3, 2, 1, 4]
+print(frequency(numbers))
+
+
+students = {
+    "Rahul": 85,
+    "Amit": 92,
+    "Priya": 88,
+    "Neha": 79
+}
+highest_marks = float("-inf")
+student_name = ""
+for key, value in students.items():
+    if highest_marks < value:
+        highest_marks = value
+        student_name = key
+print(student_name, highest_marks)
+
+
+
+
+# Part 3: Conceptual questions
+# Q8. What is the difference between data.get("age") and data["age"] when the key doesn't exist?
+# data.get return  none when not exist but data["age"] give key error
+
+# Q9. Explain shallow copy vs deep copy in dictionaries, with an example.
+# shallow copy is a independent outer copy but nested are still shared and deep copy is completed independent copy
+# Q10. Why are dictionary lookups generally O(1) on average? Explain how hashing helps.
+# python find hash with associated so that why they time complexity is 0(1)
