@@ -397,3 +397,107 @@ filename = "document_backup.pdf"
 
 filename = filename.removeprefix("document_")
 filename = filename.removesuffix(".pdf")
+
+text = "Python"
+
+print(text.center(10)) #     Python
+print(text.center(10, "*")) # ***Python***
+print(text.ljust(10, "-")) # -----Pyhton
+print(text.rjust(10, "-")) # Python-----
+
+
+
+number = "42"
+
+print(number.zfill(5)) #00042
+print("-42".zfill(6)) #00-42
+print("Python".zfill(10)) # 00000000Python
+
+
+
+# # ********** RECEIPT **********
+# # Product:       Laptop
+# # Price:         45000
+# # Quantity:      2
+# # Total:         90000
+# # *****************************
+
+print("RECEIPT".center(40, "*"))
+print("Product:", "Laptop".rjust(17))
+print("Price:","45000".rjust(18))
+print("Quantity:","2".rjust(11))
+print("Total:","90000".rjust(18))
+print("".center(40, "*"))
+
+
+
+print(ord("Z"))
+print(ord("z")) 
+print(ord("0"))
+print(chr(100))
+
+
+for i in range(97, 103):
+    print(chr(i), end=" ")
+
+
+# Enter character: A
+# Unicode code point: 65
+
+character = input("Enter a character ")
+print(ord(character))
+
+
+# Q4. Print lowercase alphabets
+# You haven't attempted this one yet.
+
+# Try it using:
+# - range()
+# - chr()
+# - for loop
+# Hint: lowercase English a starts at code point 97, and z ends at 122.
+
+for i in range(97, 123):
+    print(chr(i))
+
+
+
+
+
+text = "HELLO"
+
+for char in text:
+    print(char, end="-")
+
+# H-
+# E-
+# L-
+# L-
+# O-
+
+
+
+text = "Python"
+
+for index, char in enumerate(text, start=1):
+    if index % 2 == 0:
+        print(index, char) # 1 P and soon
+
+
+# Q3. Write a program to print each character of a string along with its index.
+for index,char in enumerate(text):
+    print(index, char)
+
+
+# Q4. Practical problem
+# Write a program that counts how many uppercase and lowercase English letters are present in a string.
+
+lower_case, upper_case = 0
+
+for char in text:
+    if(ord(char) >=65 and ord(char) <= 90):
+        upper_case += 1
+    else:
+        lower_case +=1
+
+print(lower_case, upper_case)
