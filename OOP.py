@@ -156,3 +156,421 @@ class Employee:
     def __init__(self, name, salary=30000):
         self.salary = salary
         self.name = name
+
+
+
+# Q1. Which method creates the object: __new__() or __init__()?
+# __new__() create an object and __init__() intialize the object
+
+# Q2. What is the difference between self and cls?
+# self repersent the caller object but cls i don't know
+
+
+class Demo:
+
+    def __new__(cls):
+        print("A")
+        return super().__new__(cls)
+
+    def __init__(self):
+        print("B")
+
+
+obj = Demo()
+
+
+
+
+# 7. Let's test your understanding
+# Q1. When we execute:
+# s1 = Student()
+
+# Which method is responsible for creating the object, and which method initializes it?
+# __new__() method is responsible for creating object and __init__() method is used to initialize the object
+
+# Q2. Why does __new__() receive cls instead of self?
+# beacuse __new__() wants to known which class object is created 
+
+
+
+# Q3. Suppose we create two objects:
+# s1 = Student()
+# s2 = Student()
+
+# Will self refer to the same object or different objects during their respective initialization calls? Explain.
+
+# self reperesent different object during there respective initialization
+
+# Q4. Predict the output and explain the execution order.
+
+class Demo:
+
+    def __new__(cls):
+        print("1. New called")
+        return super().__new__(cls)
+
+    def __init__(self):
+        print("2. Init called")
+        self.value = 100
+
+
+obj = Demo()
+# 1. New Called 
+# then
+# 2. Init Called
+
+print("3. Object ready") # 3. Object ready
+print(obj.value) # 100
+
+
+# Q5. What happens if __new__() returns None instead of a newly created instance? Will Python call __init__()?
+# if __new__() returns none so python not calls init beacuse for which object called init 
+
+
+
+
+
+
+
+
+
+# Test
+
+class Employee:
+
+    company = "ABC Ltd"
+
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+
+e1 = Employee("Amit", 30000)
+e2 = Employee("Rahul", 40000)
+
+Employee.company = "XYZ Ltd"
+
+e1.company = "PQR Ltd"
+
+print(e1.company) # PQR Ltd
+print(e2.company) # XYZ Ltd
+print(Employee.company) # XYX Ltd
+
+
+
+# Let's find the error correct it
+# class Counter:
+
+#     count = 0
+
+#     def __init__(self):
+#         count += 1
+
+
+# c1 = Counter()
+# c2 = Counter()
+
+# print(Counter.count)
+
+
+
+class Counter:
+
+    count = 0
+
+    def __init__(self):
+        self.count += 1
+
+
+c1 = Counter()
+c2 = Counter()
+
+print(Counter.count) # 0
+
+# Explain why the original code fails and how you would correct it.
+# In original code we not using self and we using inside iinit so in that case count of class changes not instances so we use self.count
+
+
+
+
+# Q3. Practical coding exercise
+# Create a BankAccount class with:
+# - Class variable: bank_name = "State Bank".
+# - Instance variables: account_holder and balance.
+# - Create two accounts with different holders and balances.
+# - Change the bank name using the class itself.
+# - Print both account details and the bank name.
+
+class BankAccount:
+    bank_name = "State Bank"
+
+    def __init__(self, account_holder, balance):
+        self.account_holder = account_holder
+        self.balance = balance
+
+
+a1 = BankAccount("Harsh", 100000)
+a2 = BankAccount("Amit", 50000)
+
+BankAccount.bank_name = "PNB Bank"
+
+print(a1.__dict__)
+print(a2.__dict__)
+print(BankAccount.__dict__)
+
+
+
+
+
+
+class Test:
+
+    x = 10
+
+    def __init__(self):
+        self.x = 20
+
+    def update(self):
+        self.x += 5
+        Test.x += 10
+
+
+t1 = Test()
+t2 = Test()
+
+t1.update()
+
+print(t1.x) # 25
+print(t2.x) # 20
+print(Test.x) # 20
+
+
+# Tell me:
+# 1. What is the output?
+# 2. What are the values of t1.__dict__ and t2.__dict__?
+    # t1.__dict__ values is {"x": 25} and t2.__dict__ value is 20
+# 3. Why does updating self.x not update Test.x?
+    # Beacuse self.x update the intance the varibale not class varibale and Test.x update the class variable
+
+
+
+
+
+
+
+class Demo:
+
+    x = 10
+
+    def instance_method(self):
+        self.x += 5
+        print(self.x)
+
+    @classmethod
+    def class_method(cls):
+        cls.x += 10
+        print(cls.x)
+
+    @staticmethod
+    def static_method(a, b):
+        print(a + b)
+
+
+d1 = Demo()
+d2 = Demo()
+
+d1.instance_method()
+d2.class_method()
+Demo.static_method(5, 10)
+
+print(d1.x) # 5
+print(d2.x) # None
+print(Demo.x) # 20
+
+
+
+
+
+# Q2. Explain: What is the difference between calling d1.class_method() and Demo.class_method()?
+# Here d1 calling the class_method and here class calling the class_method()
+
+# Q3. Practical task: Create a BankAccount class with:
+# - Instance method deposit(amount) that increases the account balance.
+# - Instance method withdraw(amount) that decreases the balance if sufficient funds exist.
+# - Class method change_bank_name(new_name).
+# - Static method is_valid_amount(amount) that checks whether an amount is greater than zero.
+
+class BankAccount:
+    def deposit(self, amount):
+        if(self.is_valid_amount(amount)):
+                self.balance += amount
+        else:
+            print("Please enter a valid amount")
+
+    def withdraw(self, amount):
+        if(self.is_valid_amount(amount)):
+            self.balance -= amount
+        else:
+            print("Please enter a valid amount")
+
+    @classmethod
+    def change_bank_name(cls, new_name):
+        cls.bank_name = new_name
+
+    @staticmethod
+    def is_valid_amount(amount):
+        if amount > 0 :
+            return True
+        else:
+            False
+
+
+
+
+
+
+
+
+
+
+
+
+# Exercise
+
+class Demo:
+    def __init__(self):
+        self.x = 10
+        self._y = 20
+        self.__z = 30
+
+
+obj = Demo()
+
+print(obj.x) # 10
+print(obj._y) # 20
+print(obj.__z) # Atrribute error comes beacuse its a private member that do name mangling
+
+
+
+
+# Q2. Explain: What is the difference between _salary and __salary in Python?
+# _salary is protected member and __salary is a private member in python you access from outside but not-recomemded and access __salary from outside give attribute error
+
+
+
+# Q3. Practical task:
+
+# Create an Employee class with:
+# 1. A private attribute __salary.
+# 2. A constructor that initializes the salary.
+# 3. A getter method get_salary().
+# 4. A setter method set_salary() that only accepts salaries greater than zero.
+# 5. Try setting the salary to -5000 and then 50000.
+
+
+class Employee:
+    def __init__(self,salary):
+        self.__salary = salary
+
+    def get_salary(self):
+        return self.__salary
+
+    def set_salary(self, salary):
+        if salary > 0 :
+            self.__salary = salary
+        else:
+            print("Please enter a valid salary")
+            return
+
+
+e1 = Employee(100)
+e1.set_salary(-5000)
+e1.set_salary(50000)
+
+
+
+
+
+
+
+
+
+# Exercise
+
+class Product:
+    def __init__(self, price):
+        self.__price = price
+
+    @property
+    def price(self):
+        print("Getter called")
+        return self.__price
+
+    @price.setter
+    def price(self, value):
+        print("Setter called")
+
+        if value > 0:
+            self.__price = value
+
+
+p = Product(100) 
+
+print(p.price) # 100
+
+p.price = 200 
+
+print(p.price) # 200
+
+p.price = -50
+
+print(p.price) #200
+
+
+
+# Q2. Explain:
+# What is the difference between these two statements?
+
+# employee.salary
+    # here we access salary using property 
+# employee.salary()
+    # here we calling salary method 
+
+
+
+
+# Q3. Practical task:
+
+# Create a BankAccount class with:
+# 1. Private attribute __balance.
+# 2. Constructor initializes the balance.
+# 3. @property getter named balance.
+# 4. @balance.setter that only accepts values greater than or equal to zero.
+# 5. Try setting the balance to -5000 and then 25000.
+
+
+class BankAccount:
+    def __init__(self, value):
+        self.__balance = value
+
+    @property
+    def balance(self):
+        return self.__balance
+
+    @balance.setter
+    def balance(self, value):
+        if value >= 0:
+            self.__balance = value
+        else:
+            print("Please enter valid value")
+            return
+
+
+a1 = BankAccount(100000)
+print(a1.balance)
+
+a1.balance = -5000
+a1.balance  = 10000
+print(a1.balance)
+
+
