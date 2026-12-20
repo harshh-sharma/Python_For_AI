@@ -574,3 +574,113 @@ a1.balance  = 10000
 print(a1.balance)
 
 
+# Practice Exercise
+
+class Animal:
+
+    def eat(self):
+        print("Animal is eating")
+
+
+class Dog(Animal):
+
+    def bark(self):
+        print("Dog is barking")
+
+
+d = Dog()
+
+d.eat() # Animal is eating
+d.bark() # Dog is barking
+
+# Write the output and explain why d.eat() works.
+# beacuse they find in child class animal but not find so they find in parent ckass and display find so they execute it 
+
+
+
+
+class Parent:
+
+    def __init__(self):
+        self.x = 100
+
+    def display(self):
+        print("Parent:", self.x)
+
+
+class Child(Parent):
+
+    def show(self):
+        print("Child method")
+
+
+obj = Child()
+
+obj.display() # Parent: 100
+obj.show() # Child method
+
+print(obj.x) # 100
+
+
+
+
+# Find mistake 
+
+class Employee:
+
+    def __init__(self, name):
+        self.name = name
+
+    def display(self):
+        print(self.name)
+
+
+class Developer(Employee):
+
+    def __init__(self, name, language):
+        self.language = language
+
+
+dev = Developer("Harsh", "Python")
+
+dev.display() 
+
+# What error will occur, and why?
+# Attribute error comes beacuse when we developer class object so we initialized only language and then we call display method that try to access name but name is not being initailzed so attribute error comes to fix we have initialize name also 
+
+
+
+# Q4. Practical task
+# Create two classes:
+
+# Parent class: Person
+# - Constructor accepts name and age.
+# - Method introduce() prints name and age.
+# Child class: Student(Person)
+# - Add an attribute course.
+# - Add a method study() that prints the course name.
+# Create a Student object and call both inherited and child-specific methods.
+
+
+class Person:
+    def __init__(self, name , age):
+        self.name = name
+        self.age = age
+
+    def introduce(self):
+        print("Name: ", self.name)
+        print("Age: ", self.age)
+
+class Student(Person):
+    def __init__(self, name, age, course):
+        self.name = name
+        self.age = age
+        self.course = course
+
+    def study(self):
+        print("Course Name :", self.course)
+
+s1 = Student("Harsh", 26, "Python")
+
+s1.introduce()
+s1.study()
